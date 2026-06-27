@@ -34,3 +34,9 @@ next-env.d.ts
 /.claude/
 /.agents/
 /skills-lock.json
+
+# cloudflare / opennext build artifacts
+/.open-next/
+/.wrangler/
+.dev.vars
+cloudflare-env.d.ts

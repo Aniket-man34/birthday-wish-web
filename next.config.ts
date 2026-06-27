@@ -41,3 +41,14 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Enables Cloudflare bindings (via getCloudflareContext) during `next dev` only.
+// Must NOT run during `next build`: starting workerd at build time crashes the
+// Workers runtime (SQLITE_BUSY on Linux / access violation on Windows).
+if (process.env.NODE_ENV === "development") {
+  // Lazy import so the OpenNext/workerd code is never loaded during a build.
+  import("@opennextjs/cloudflare")
+    .then(({ initOpenNextCloudflareForDev }) => initOpenNextCloudflareForDev())
+    .catch(() => {});
+}
+
