@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-white/90 font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Respect users who prefer reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.35);
+    color: #fff;
+  }
+
+  /* Custom scrollbar — subtle, premium. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.25);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.45);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* Glassmorphism surface used across cards, navbar, modals. */
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10;
+  }
+  .glass-strong {
+    @apply bg-white/[0.07] backdrop-blur-2xl border border-white/15;
+  }
+
+  /* Gradient text used for headings + accents. */
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-accent-violet to-accent-blue bg-clip-text text-transparent;
+  }
+
+  /* Premium gradient CTA button surface. */
+  .btn-gradient {
+    @apply relative overflow-hidden bg-gradient-to-r from-accent-purple to-accent-blue text-white shadow-glow transition-all duration-300;
+  }
+  .btn-gradient:hover {
+    @apply shadow-card-hover brightness-110;
+  }
+}
+
+@layer utilities {
+  /* Loading skeleton shimmer. */
+  .skeleton {
+    @apply relative overflow-hidden bg-white/[0.05];
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
