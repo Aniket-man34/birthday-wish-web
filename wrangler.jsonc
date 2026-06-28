@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "birthday-wish-web",
   "main": ".open-next/worker.js",
-  "compatibility_date": "2025-03-25",
+  "compatibility_date": "2025-06-01",
   // nodejs_compat is REQUIRED by OpenNext so the Workers runtime exposes the
   // Node APIs that @supabase/supabase-js and Next.js server code rely on.
   "compatibility_flags": ["nodejs_compat"],

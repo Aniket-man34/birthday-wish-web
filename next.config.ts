@@ -12,6 +12,10 @@ const supabaseHost = (() => {
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Required by OpenNext: produces .next/standalone so the Cloudflare bundler
+  // (run via `opennextjs-cloudflare build --skipNextBuild`) has a server build
+  // to package into the Worker.
+  output: "standalone",
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
